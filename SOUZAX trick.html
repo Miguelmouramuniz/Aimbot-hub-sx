@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Souzax Stabilizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #000, #1a0000);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            color: #f00;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 11px;
+            color: #0f0;
+        }
+        
+        .card {
+            background: rgba(30, 30, 30, 0.9);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .status-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+        
+        .status-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #f00;
+        }
+        
+        .status-text.active {
+            color: #0f0;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box {
+            background: rgba(20, 20, 20, 0.8);
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .info-label {
+            font-size: 10px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .card-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #f00;
+            margin-bottom: 15px;
+        }
+        
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+        }
+        
+        .toggle-row:last-child {
+            border-bottom: none;
+        }
+        
+        .toggle-label {
+            font-size: 14px;
+        }
+        
+        .toggle {
+            width: 50px;
+            height: 26px;
+            background: #333;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .toggle.active {
+            background: #0f0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        
+        .toggle.active .toggle-slider {
+            left: 27px;
+        }
+        
+        .slider-row {
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+        }
+        
+        .slider-row:last-child {
+            border-bottom: none;
+        }
+        
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .slider-label {
+            font-size: 13px;
+            color: #ccc;
+        }
+        
+        .slider-value {
+            font-size: 13px;
+            font-weight: bold;
+            color: #0f0;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #f00;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #f00;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f00, #900);
+            color: #fff;
+        }
+        
+        .btn-primary.active {
+            background: linear-gradient(135deg, #0f0, #090);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff6b00, #ff0000);
+            color: #fff;
+        }
+        
+        .tips {
+            background: rgba(0, 100, 200, 0.1);
+            border: 1px solid #0088ff;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #88ccff;
+        }
+        
+        .tips-title {
+            font-weight: bold;
+            color: #00aaff;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">🎯</div>
+        <h1>Souzax Stabilizer</h1>
+        <div class="subtitle">MOBILE EDITION</div>
+    </div>
+    
+    <!-- STATUS -->
+    <div class="card">
+        <div class="status">
+            <div class="status-icon" id="statusIcon">⚪</div>
+            <div class="status-text" id="statusText">PRONTO</div>
+        </div>
+    </div>
+    
+    <!-- INFO -->
+    <div class="info-grid">
+        <div class="info-box">
+            <div class="info-label">STATUS</div>
+            <div class="info-value" id="infoStatus">OFF</div>
+        </div>
+        <div class="info-box">
+            <div class="info-label">MODO</div>
+            <div class="info-value">Stabilizer</div>
+        </div>
+        <div class="info-box">
+            <div class="info-label">INTENSIDADE</div>
+            <div class="info-value" id="infoIntensity">75%</div>
+        </div>
+        <div class="info-box">
+            <div class="info-label">SENS. JOGO</div>
+            <div class="info-value" id="infoSens">100</div>
+        </div>
+    </div>
+    
+    <!-- TOGGLES -->
+    <div class="card">
+        <div class="card-title">⚙️ Configurações</div>
+        
+        <div class="toggle-row">
+            <span class="toggle-label">Estabilizador</span>
+            <div class="toggle" id="toggleStab">
+                <div class="toggle-slider"></div>
+            </div>
+        </div>
+        
+        <div class="toggle-row">
+            <span class="toggle-label">Head Lock</span>
+            <div class="toggle" id="toggleHead">
+                <div class="toggle-slider"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SLIDERS -->
+    <div class="card">
+        <div class="card-title">🎚️ Ajustes</div>
+        
+        <div class="slider-row">
+            <div class="slider-header">
+                <span class="slider-label">Intensidade:</span>
+                <span class="slider-value" id="valIntensity">75%</span>
+            </div>
+            <input type="range" id="sliderIntensity" min="0" max="100" value="75">
+        </div>
+        
+        <div class="slider-row">
+            <div class="slider-header">
+                <span class="slider-label">Sensibilidade do Jogo:</span>
+                <span class="slider-value" id="valSens">100</span>
+            </div>
+            <input type="range" id="sliderSens" min="50" max="200" value="100">
+        </div>
+        
+        <div class="slider-row">
+            <div class="slider-header">
+                <span class="slider-label">Suavidade:</span>
+                <span class="slider-value" id="valSmooth">80%</span>
+            </div>
+            <input type="range" id="sliderSmooth" min="0" max="100" value="80">
+        </div>
+    </div>
+    
+    <!-- BUTTONS -->
+    <button class="btn btn-primary" id="btnActivate">
+        <span>🎯</span>
+        <span>ATIVAR</span>
+    </button>
+    
+    <button class="btn btn-secondary" id="btnLaunch">
+        <span>🎮</span>
+        <span>ABRIR FREE FIRE</span>
+    </button>
+    
+    <!-- TIPS -->
+    <div class="tips">
+        <div class="tips-title">💡 Dicas:</div>
+        • Sens. Alta (150+): Use 80-90%<br>
+        • Sens. Normal (100-150): Use 70-80%<br>
+        • Sens. Baixa (50-100): Use 50-70%<br>
+        • Head Lock ajuda em headshots
+    </div>
+    
+</div>
+
+<script>
+(function() {
+    'use strict';
+    
+    // ELEMENTOS
+    var statusIcon = document.getElementById('statusIcon');
+    var statusText = document.getElementById('statusText');
+    var infoStatus = document.getElementById('infoStatus');
+    var infoIntensity = document.getElementById('infoIntensity');
+    var infoSens = document.getElementById('infoSens');
+    
+    var toggleStab = document.getElementById('toggleStab');
+    var toggleHead = document.getElementById('toggleHead');
+    
+    var sliderIntensity = document.getElementById('sliderIntensity');
+    var valIntensity = document.getElementById('valIntensity');
+    var sliderSens = document.getElementById('sliderSens');
+    var valSens = document.getElementById('valSens');
+    var sliderSmooth = document.getElementById('sliderSmooth');
+    var valSmooth = document.getElementById('valSmooth');
+    
+    var btnActivate = document.getElementById('btnActivate');
+    var btnLaunch = document.getElementById('btnLaunch');
+    
+    // ESTADO
+    var active = false;
+    
+    // ATIVAR/DESATIVAR
+    btnActivate.addEventListener('click', function() {
+        active = !active;
+        
+        if (active) {
+            statusIcon.textContent = '✅';
+            statusText.textContent = 'ATIVADO';
+            statusText.className = 'status-text active';
+            infoStatus.textContent = 'ON';
+            this.innerHTML = '<span>⏸️</span><span>DESATIVAR</span>';
+            this.className = 'btn btn-primary active';
+        } else {
+            statusIcon.textContent = '⚪';
+            statusText.textContent = 'PRONTO';
+            statusText.className = 'status-text';
+            infoStatus.textContent = 'OFF';
+            this.innerHTML = '<span>🎯</span><span>ATIVAR</span>';
+            this.className = 'btn btn-primary';
+        }
+    });
+    
+    // TOGGLES
+    toggleStab.addEventListener('click', function() {
+        this.classList.toggle('active');
+    });
+    
+    toggleHead.addEventListener('click', function() {
+        this.classList.toggle('active');
+    });
+    
+    // SLIDERS
+    sliderIntensity.addEventListener('input', function() {
+        valIntensity.textContent = this.value + '%';
+        infoIntensity.textContent = this.value + '%';
+    });
+    
+    sliderSens.addEventListener('input', function() {
+        valSens.textContent = this.value;
+        infoSens.textContent = this.value;
+        
+        // Auto-ajuste
+        var sens = parseInt(this.value);
+        if (sens > 150) {
+            sliderIntensity.value = 85;
+            valIntensity.textContent = '85%';
+            infoIntensity.textContent = '85%';
+        } else if (sens < 100) {
+            sliderIntensity.value = 60;
+            valIntensity.textContent = '60%';
+            infoIntensity.textContent = '60%';
+        }
+    });
+    
+    sliderSmooth.addEventListener('input', function() {
+        valSmooth.textContent = this.value + '%';
+    });
+    
+    // ABRIR FREE FIRE
+    btnLaunch.addEventListener('click', function() {
+        var intent = 'intent://com.dts.freefireth#Intent;scheme=android-app;package=com.dts.freefireth;end';
+        window.location.href = intent;
+        
+        setTimeout(function() {
+            window.location.href = 'market://details?id=com.dts.freefireth';
+        }, 500);
+        
+        setTimeout(function() {
+            window.open('https://play.google.com/store/apps/details?id=com.dts.freefireth', '_blank');
+        }, 1000);
+    });
+    
+})();
+</script>
+
+</body>
+  </html>
+  
